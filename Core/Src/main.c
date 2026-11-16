@@ -25,6 +25,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <notes.h>
+#include <spi_led.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -45,7 +46,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+int bit_counter = 1;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -96,14 +97,46 @@ int main(void)
   MX_SPI6_Init();
   /* USER CODE BEGIN 2 */
   HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2);
-
-
+  uint8_t r = 63;
+  uint8_t g = 0;
+  uint8_t b = 0;
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+
+    for (int i = 0; i < 64; i++) {
+      g = i;
+      bsp_led_ctrl(r, g, b);
+      HAL_Delay(20);
+    }
+    for (int i = 64; i > 0; i--) {
+      r = i;
+      bsp_led_ctrl(r, g, b);
+      HAL_Delay(20);
+    }
+    for (int i = 0; i < 64; i++) {
+      b = i;
+      bsp_led_ctrl(r, g, b);
+      HAL_Delay(20);
+    }
+    for (int i = 64; i > 0; i--) {
+      g = i;
+      bsp_led_ctrl(r, g, b);
+      HAL_Delay(20);
+    }
+    for (int i = 0; i < 64; i++) {
+      r = i;
+      bsp_led_ctrl(r, g, b);
+      HAL_Delay(20);
+    }
+    for (int i = 64; i > 0; i--) {
+      b = i;
+      bsp_led_ctrl(r, g, b);
+      HAL_Delay(20);
+    }
 
     /* USER CODE END WHILE */
 
@@ -202,6 +235,28 @@ void MPU_Config(void)
   /* Enables the MPU */
   HAL_MPU_Enable(MPU_PRIVILEGED_DEFAULT);
 
+}
+
+/**
+  * @brief  Period elapsed callback in non blocking mode
+  * @note   This function is called  when TIM23 interrupt took place, inside
+  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+  * a global variable "uwTick" used as application time base.
+  * @param  htim : TIM handle
+  * @retval None
+  */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  /* USER CODE BEGIN Callback 0 */
+
+  /* USER CODE END Callback 0 */
+  if (htim->Instance == TIM23)
+  {
+    HAL_IncTick();
+  }
+  /* USER CODE BEGIN Callback 1 */
+
+  /* USER CODE END Callback 1 */
 }
 
 /**

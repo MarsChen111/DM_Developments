@@ -1,11 +1,30 @@
-//
-// Created by 34283 on 2026/11/9.
-//
 #include <spi.h>
+//
+// Created by 34283 on 2026/11/16.
+//
+#define WS2812_LowLevel    0xC0     // 0码
+#define WS2812_HighLevel   0xF0     // 1码
 
-void SPI_Send_Byte(uint8_t data) {
+void bsp_led_init(void) {
 
-    HAL_SPI_Transmit(&hspi6, (uint8_t*) &data, 1, HAL_MAX_DELAY);
-    
+}
+void bsp_led_test(void) {
 
+}
+void bsp_led_ctrl(uint8_t r, uint8_t g, uint8_t b) {
+    uint8_t txbuf[24];
+    uint8_t res = 0;
+    for (int i = 0; i < 8; i++)
+    {
+        txbuf[7-i]  = (((g>>i)&0x01) ? WS2812_HighLevel : WS2812_LowLevel)>>1;
+        txbuf[15-i] = (((r>>i)&0x01) ? WS2812_HighLevel : WS2812_LowLevel)>>1;
+        txbuf[23-i] = (((b>>i)&0x01) ? WS2812_HighLevel : WS2812_LowLevel)>>1;
+    }
+    HAL_SPI_Transmit(&hspi6, &res, 0, 0xFFFF);
+    while (hspi6.State != HAL_SPI_STATE_READY)  ;
+    HAL_SPI_Transmit(&hspi6, txbuf, 24, 0xFFFF);
+    for (int i = 0; i < 100; i++)
+    {
+        HAL_SPI_Transmit(&hspi6, &res, 1, 0xFFFF);
+    }
 }

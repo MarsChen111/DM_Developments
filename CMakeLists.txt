@@ -35,8 +35,11 @@ enable_language(C ASM)
 add_executable(${CMAKE_PROJECT_NAME}
         Core/Inc/notes.h
         Core/Src/notes.c
+        Core/Inc/spi_led.h
         Core/Src/spi_led.c
-        Core/Inc/spi_led.h)
+        Core/Inc/ws2812.h
+        Core/Src/ws2812.c
+)
 
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
