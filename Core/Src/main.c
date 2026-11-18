@@ -18,8 +18,11 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "FreeRTOS.h"
+#include "cmsis_os2.h"
 #include "spi.h"
 #include "tim.h"
+#include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -46,12 +49,13 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-int bit_counter = 1;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MPU_Config(void);
+void MX_FREERTOS_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -95,49 +99,25 @@ int main(void)
   MX_GPIO_Init();
   MX_TIM12_Init();
   MX_SPI6_Init();
+  MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2);
-  uint8_t r = 63;
-  uint8_t g = 0;
-  uint8_t b = 0;
+
   /* USER CODE END 2 */
+
+  /* Init scheduler */
+  osKernelInitialize();  /* Call init function for freertos objects (in cmsis_os2.c) */
+  MX_FREERTOS_Init();
+
+  /* Start scheduler */
+  osKernelStart();
+
+  /* We should never get here as control is now taken by the scheduler */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-
-    for (int i = 0; i < 64; i++) {
-      g = i;
-      bsp_led_ctrl(r, g, b);
-      HAL_Delay(20);
-    }
-    for (int i = 64; i > 0; i--) {
-      r = i;
-      bsp_led_ctrl(r, g, b);
-      HAL_Delay(20);
-    }
-    for (int i = 0; i < 64; i++) {
-      b = i;
-      bsp_led_ctrl(r, g, b);
-      HAL_Delay(20);
-    }
-    for (int i = 64; i > 0; i--) {
-      g = i;
-      bsp_led_ctrl(r, g, b);
-      HAL_Delay(20);
-    }
-    for (int i = 0; i < 64; i++) {
-      r = i;
-      bsp_led_ctrl(r, g, b);
-      HAL_Delay(20);
-    }
-    for (int i = 64; i > 0; i--) {
-      b = i;
-      bsp_led_ctrl(r, g, b);
-      HAL_Delay(20);
-    }
-
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
