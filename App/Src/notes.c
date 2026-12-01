@@ -3,16 +3,20 @@
 //
 #include <notes.h>
 #include <main.h>
+#include <tim.h>
 
-#include "tim.h"
+
+void Play_Sound(int time, int note) {
+    __HAL_TIM_SET_AUTORELOAD(&htim12, note);
+    __HAL_TIM_SET_COMPARE(&htim12, TIM_CHANNEL_2, note / 5);
+    HAL_Delay(time - 10);
+    __HAL_TIM_SET_COMPARE(&htim12, TIM_CHANNEL_2, 0);
+    HAL_Delay(10);
+}
 
 void Long_March() {
     HAL_Delay(200);
-    __HAL_TIM_SET_AUTORELOAD(&htim12, C5);
-    __HAL_TIM_SET_COMPARE(&htim12, TIM_CHANNEL_2, C5 / 5);
-    HAL_Delay(240);
-    __HAL_TIM_SET_COMPARE(&htim12, TIM_CHANNEL_2, 0);
-    HAL_Delay(10);
+    Play_Sound(250, C5);
     __HAL_TIM_SET_COMPARE(&htim12, TIM_CHANNEL_2, C5 / 5);
     HAL_Delay(240);
     __HAL_TIM_SET_COMPARE(&htim12, TIM_CHANNEL_2, 0);
