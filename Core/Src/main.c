@@ -103,7 +103,7 @@ int main(void)
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2);
-  Play_Sound(200, C8);
+  Play_Sound(150, C8);
   HAL_UART_Receive_IT(&huart1, Rxbuffer, 256);
   /* USER CODE END 2 */
 
